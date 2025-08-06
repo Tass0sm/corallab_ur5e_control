@@ -1,0 +1,36 @@
+import os
+from glob import glob
+
+from setuptools import find_packages, setup
+
+package_name = 'corallab_ur5e_control'
+
+setup(
+    name=package_name,
+    version='0.0.0',
+    packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+        # Include all config, launch, and urdf files.
+        (os.path.join('share', package_name, 'config'),
+         glob(os.path.join('config', '*'))),
+        (os.path.join('share', package_name, 'launch'),
+         glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
+        (os.path.join('share', package_name, 'urdf'),
+         glob(os.path.join('urdf', '*.urdf*')))
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='Tassos Manganaris',
+    maintainer_email='tassos.manganaris@gmail.com',
+    description='TODO: Package description',
+    license='Apache-2.0',
+    tests_require=['pytest'],
+    entry_points={
+        'console_scripts': [
+            'managed_tool_communication = corallab_ur5e_control.managed_tool_communication:main'
+        ],
+    },
+)
